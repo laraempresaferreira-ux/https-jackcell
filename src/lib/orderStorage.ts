@@ -29,7 +29,7 @@ export function createOrder(data: Omit<ServiceOrder, 'id' | 'numero' | 'status' 
     ...data,
     id: generateId(),
     numero: generateNumero(),
-    status: 'recebido',
+    status: 'aberta',
     dataCriacao: now,
     dataAtualizacao: now,
   };
