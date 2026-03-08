@@ -15,7 +15,7 @@ const statIcons: Record<OrderStatus, React.ElementType> = {
 };
 
 export default function Dashboard() {
-  const orders = useMemo(() => getOrders(), []);
+  const orders = useMemo(() => getOrders().filter(o => o.status in STATUS_CONFIG), []);
 
   const stats = useMemo(() => {
     const counts: Record<OrderStatus, number> = { aberta: 0, analise: 0, execucao: 0, concluida: 0, cancelada: 0 };
