@@ -79,7 +79,7 @@ export default function OrderList() {
               </thead>
               <tbody>
                 {filtered.map((order) => {
-                  const c = STATUS_CONFIG[order.status];
+                  const c = STATUS_CONFIG[order.status] || STATUS_CONFIG.aberta;
                   return (
                     <tr key={order.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
                       <td className="px-6 py-4"><Link to={`/ordens/${order.id}`} className="font-mono text-sm font-semibold text-primary hover:underline">{order.numero}</Link></td>
